@@ -25,7 +25,7 @@ on:
           - x265-540p-29-2X
           - x265-540-28
           - x265-480-29
-          - x265-720-27-80k
+          - x265-720-25-80k
         default: x265-veryfast-27
 
       min_size_mb:
@@ -324,16 +324,16 @@ jobs:
                 -c:a aac -b:a 80k \
                 "$output"
 
-            elif [[ "$MODE" == "x265-720-27-80k" ]]; then
+            elif [[ "$MODE" == "x265-720-25-80k" ]]; then
 
-              CRF_USED="27"
+              CRF_USED="25"
               ffmpeg -y \
                 -i "$file" \
                 -vf "scale=-2:720" \
                 -c:v libx265 \
                 -pix_fmt yuv420p10le \
                 -preset veryfast \
-                -crf 27 \
+                -crf 25 \
                 -x265-params no-sao=1:aq-mode=3:bframes=4:keyint=240 \
                 -c:a aac -b:a 128k \
                 "$output"
